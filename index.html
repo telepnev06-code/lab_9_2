@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Портфолио Ивана Телепнева - аналитика данных: кейсы, навыки и мини-игра."
+    />
+    <title>Иван Телепнев | Портфолио 2026</title>
+    <link rel="icon" href="data:," />
+
+    <!--
+      Шрифты необязательны. Сайт не зависит от них: если сеть их блокирует,
+      страница всё равно выглядит нормально на системных шрифтах.
+      Загружаются без блокировки отрисовки (media="print" → "all").
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Unbounded:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Unbounded:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+      />
+    </noscript>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- ===== Верхняя панель: музыка и звук ===== -->
+    <header class="topbar">
+      <button
+        id="burger-btn"
+        class="burger"
+        type="button"
+        aria-label="Открыть меню"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="site-nav" class="site-nav">
+        <a href="#achievements" class="nav-link">КЕЙСЫ</a>
+        <a href="#tech-skills" class="nav-link">НАВЫКИ</a>
+        <a href="#game-section" class="nav-link">ИГРА</a>
+        <a href="#feedback" class="nav-link">ОТЗЫВ</a>
+      </nav>
+
+      <button id="music-btn" class="ctrl-btn ctrl-btn--music" type="button">
+        <span class="ico" aria-hidden="true">🎵</span>
+        <span id="music-text">МУЗЫКА: ВЫКЛ</span>
+      </button>
+      <button id="sound-btn" class="ctrl-btn ctrl-btn--sound" type="button">
+        <span id="sound-icon" class="ico" aria-hidden="true">🔊</span>
+        <span id="sound-text">ЗВУК: ВКЛ</span>
+      </button>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <main id="hero" class="hero">
+      <canvas id="hero-space" class="hero__canvas" aria-hidden="true"></canvas>
+
+      <div class="hero__inner">
+        <div class="hero__text">
+          <h1 class="hero-title">
+            <span>ИВАН</span>
+            <span>ТЕЛЕПНЕВ</span>
+          </h1>
+          <div class="hero__cta">
+            <h2 class="hero-role">АНАЛИТИК ДАННЫХ</h2>
+            <div class="hero__actions">
+              <a href="#achievements" id="hero-start" class="hero-start"
+                >START</a
+              >
+              <button id="open-contact" class="hero-ghost" type="button">
+                СВЯЗАТЬСЯ
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__photo">
+          <div class="player-card">
+            <img
+              id="user-photo"
+              src="1.webp"
+              alt="Иван Телепнев — Аналитик данных"
+            />
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===== ДОСТИЖЕНИЯ ===== -->
+    <section id="achievements" class="section section--achievements">
+      <canvas
+        id="achievements-bg"
+        class="section__canvas"
+        aria-hidden="true"
+      ></canvas>
+
+      <div class="achievements-container">
+        <header class="section-head">
+          <h2 class="section-title">МОИ ДОСТИЖЕНИЯ</h2>
+          <p class="section-sub">
+            КЛЮЧЕВЫЕ РЕЗУЛЬТАТЫ, ВНЕДРЕННЫЕ МОДЕЛИ И МЕТРИКИ РОСТА БИЗНЕСА
+          </p>
+        </header>
+
+        <div class="achievements-flex">
+          <!-- Кейс 1 -->
+          <article class="achievement-card achievement-card-1">
+            <div class="achievement-art">
+              <span class="art-badge art-badge--gold">+42% LTV</span>
+              <svg
+                class="art-svg pixel-float"
+                viewBox="0 0 32 32"
+                shape-rendering="crispEdges"
+                aria-hidden="true"
+              >
+                <rect x="4" y="6" width="24" height="1" fill="#334155" />
+                <rect x="4" y="13" width="24" height="1" fill="#334155" />
+                <rect x="4" y="20" width="24" height="1" fill="#334155" />
+                <rect x="5" y="19" width="4" height="7" fill="#0284c7" />
+                <rect x="11" y="15" width="4" height="11" fill="#00ffcc" />
+                <rect x="17" y="10" width="4" height="16" fill="#d946ef" />
+                <rect x="23" y="5" width="4" height="21" fill="#fbbf24" />
+                <rect x="24" y="2" width="2" height="2" fill="#ffffff" />
+                <rect x="22" y="3" width="1" height="1" fill="#fbbf24" />
+                <rect x="27" y="3" width="1" height="1" fill="#fbbf24" />
+                <rect x="3" y="26" width="26" height="2" fill="#f8fafc" />
+              </svg>
+            </div>
+
+            <div class="card-body">
+              <div class="card-text">
+                <h3 class="card-title">Рост клиентской базы и LTV на 42%</h3>
+                <p class="card-desc">
+                  Построил систему RFM-сегментации и предиктивного оттока на
+                  Python, что позволило маркетологам точечно возвращать
+                  пользователей и увеличить удержание.
+                </p>
+              </div>
+              <div class="card-action">
+                <button
+                  class="pixel-btn pixel-btn-start btn-block"
+                  data-case="0"
+                  type="button"
+                >
+                  <span>ПОДРОБНЕЕ</span>
+                  <span class="ico" aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Кейс 2 -->
+          <article class="achievement-card achievement-card-2">
+            <div class="achievement-art">
+              <span class="art-badge art-badge--mint">-120 Ч/МЕС</span>
+              <svg
+                class="art-svg pixel-float delay-04"
+                viewBox="0 0 32 32"
+                shape-rendering="crispEdges"
+                aria-hidden="true"
+              >
+                <rect x="3" y="4" width="26" height="19" fill="#fbbf24" />
+                <rect x="5" y="6" width="22" height="15" fill="#0f172a" />
+                <rect x="13" y="23" width="6" height="3" fill="#94a3b8" />
+                <rect x="9" y="26" width="14" height="2" fill="#cbd5e1" />
+                <rect x="8" y="9" width="6" height="6" fill="#00ffcc" />
+                <rect x="11" y="9" width="3" height="3" fill="#d946ef" />
+                <rect x="20" y="8" width="3" height="4" fill="#fbbf24" />
+                <rect x="18" y="12" width="5" height="2" fill="#fbbf24" />
+                <rect x="19" y="14" width="3" height="4" fill="#fbbf24" />
+                <rect x="8" y="17" width="8" height="2" fill="#38bdf8" />
+              </svg>
+            </div>
+
+            <div class="card-body">
+              <div class="card-text">
+                <h3 class="card-title">Единая система сквозной BI-аналитики</h3>
+                <p class="card-desc">
+                  Спроектировал витрины данных в PostgreSQL и автоматизировал 18
+                  дашбордов в Tableau. Сэкономил команде более 120 часов ручной
+                  сборки отчетов ежемесячно.
+                </p>
+              </div>
+              <div class="card-action">
+                <button
+                  class="pixel-btn pixel-btn-secondary btn-block"
+                  data-case="1"
+                  type="button"
+                >
+                  <span>ПОДРОБНЕЕ</span>
+                  <span class="ico" aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Кейс 3 -->
+          <article class="achievement-card achievement-card-3">
+            <div class="achievement-art">
+              <span class="art-badge art-badge--pink">+18% CR</span>
+              <svg
+                class="art-svg pixel-float delay-08"
+                viewBox="0 0 32 32"
+                shape-rendering="crispEdges"
+                aria-hidden="true"
+              >
+                <rect x="13" y="4" width="6" height="2" fill="#fbbf24" />
+                <rect x="14" y="6" width="4" height="5" fill="#cbd5e1" />
+                <rect x="11" y="11" width="10" height="3" fill="#e2e8f0" />
+                <rect x="8" y="14" width="16" height="10" fill="#e2e8f0" />
+                <rect x="10" y="24" width="12" height="2" fill="#e2e8f0" />
+                <rect x="9" y="17" width="14" height="6" fill="#d946ef" />
+                <rect x="11" y="23" width="10" height="2" fill="#a21caf" />
+                <rect x="12" y="15" width="2" height="2" fill="#00ffcc" />
+                <rect x="17" y="13" width="2" height="2" fill="#00ffcc" />
+                <rect x="15" y="9" width="2" height="2" fill="#fbbf24" />
+              </svg>
+            </div>
+
+            <div class="card-body">
+              <div class="card-text">
+                <h3 class="card-title">
+                  Платформа A/B-тестов и рост конверсии
+                </h3>
+                <p class="card-desc">
+                  Внедрил статистический калькулятор с CUPED-ускорением
+                  экспериментов. Провел 35+ продуктовых тестов, повысив
+                  конверсию воронки продаж на 18%.
+                </p>
+              </div>
+              <div class="card-action">
+                <button
+                  class="pixel-btn pixel-btn-pink btn-block"
+                  data-case="2"
+                  type="button"
+                >
+                  <span>ПОДРОБНЕЕ</span>
+                  <span class="ico" aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ТЕХНОЛОГИИ ===== -->
+    <section id="tech-skills" class="section section--tech">
+      <canvas id="stack-bg" class="section__canvas" aria-hidden="true"></canvas>
+
+      <div class="tech-container">
+        <h2 class="section-title">ТЕХНОЛОГИИ, КОТОРЫМИ Я ВЛАДЕЮ</h2>
+
+        <div class="tech-grid">
+          <article class="tech-card t-gold" style="--level: 85">
+            <div class="tech-icon" aria-hidden="true">🐍</div>
+            <h3 class="tech-title">Python</h3>
+            <p class="tech-desc">
+              Пишу скрипты для обработки данных, автоматизации отчётов и
+              анализа. Работаю с функциями, модулями и ООП.
+            </p>
+            <div class="tech-level">
+              <span>УРОВЕНЬ</span>
+              <div class="tech-bar"><div></div></div>
+              <span>85%</span>
+            </div>
+          </article>
+
+          <article class="tech-card t-mint" style="--level: 80">
+            <div class="tech-icon" aria-hidden="true">🗄️</div>
+            <h3 class="tech-title">SQL</h3>
+            <p class="tech-desc">
+              Выборки, JOIN, оконные функции и агрегации. Проектирую запросы для
+              извлечения данных из реляционных баз.
+            </p>
+            <div class="tech-level">
+              <span>УРОВЕНЬ</span>
+              <div class="tech-bar"><div></div></div>
+              <span>80%</span>
+            </div>
+          </article>
+
+          <article class="tech-card t-pink" style="--level: 80">
+            <div class="tech-icon" aria-hidden="true">🐼</div>
+            <h3 class="tech-title">Pandas</h3>
+            <p class="tech-desc">
+              Очистка, трансформация и агрегация таблиц. Подготовка данных для
+              визуализации и моделей.
+            </p>
+            <div class="tech-level">
+              <span>УРОВЕНЬ</span>
+              <div class="tech-bar"><div></div></div>
+              <span>80%</span>
+            </div>
+          </article>
+
+          <article class="tech-card t-green" style="--level: 90">
+            <div class="tech-icon" aria-hidden="true">📗</div>
+            <h3 class="tech-title">Excel</h3>
+            <p class="tech-desc">
+              Сводные таблицы, формулы, XLOOKUP, визуализация данных и быстрые
+              расчёты.
+            </p>
+            <div class="tech-level">
+              <span>УРОВЕНЬ</span>
+              <div class="tech-bar"><div></div></div>
+              <span>90%</span>
+            </div>
+          </article>
+
+          <article class="tech-card t-sky" style="--level: 70">
+            <div class="tech-icon" aria-hidden="true">📊</div>
+            <h3 class="tech-title">Power BI</h3>
+            <p class="tech-desc">
+              Интерактивные дашборды, DAX-меры и модели данных для отчётов,
+              понятных бизнесу.
+            </p>
+            <div class="tech-level">
+              <span>УРОВЕНЬ</span>
+              <div class="tech-bar"><div></div></div>
+              <span>70%</span>
+            </div>
+          </article>
+
+          <article class="tech-card t-orange" style="--level: 75">
+            <div class="tech-icon" aria-hidden="true">📈</div>
+            <h3 class="tech-title">Статистика</h3>
+            <p class="tech-desc">
+              Описательная статистика, проверка гипотез, A/B-тесты и
+              корреляционный анализ.
+            </p>
+            <div class="tech-level">
+              <span>УРОВЕНЬ</span>
+              <div class="tech-bar"><div></div></div>
+              <span>75%</span>
+            </div>
+          </article>
+
+          <article class="tech-card t-red" style="--level: 70">
+            <div class="tech-icon" aria-hidden="true">🌿</div>
+            <h3 class="tech-title">Git</h3>
+            <p class="tech-desc">
+              Ветвление, коммиты и совместная работа через pull request на
+              GitHub.
+            </p>
+            <div class="tech-level">
+              <span>УРОВЕНЬ</span>
+              <div class="tech-bar"><div></div></div>
+              <span>70%</span>
+            </div>
+          </article>
+
+          <article class="tech-card t-lime" style="--level: 60">
+            <div class="tech-icon" aria-hidden="true">🐧</div>
+            <h3 class="tech-title">Linux</h3>
+            <p class="tech-desc">
+              Работа в терминале, bash-скрипты, управление файлами и
+              виртуальными окружениями.
+            </p>
+            <div class="tech-level">
+              <span>УРОВЕНЬ</span>
+              <div class="tech-bar"><div></div></div>
+              <span>60%</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== МИНИ-ИГРА ===== -->
+    <section id="game-section" class="section section--game">
+      <div class="game-wrap">
+        <div class="game-head">
+          <h3 class="section-title section-title--mint">
+            🕹️ МИНИ-ИГРА: SQL INVASION
+          </h3>
+          <p class="game-sub">
+            УПРАВЛЯЙТЕ СЕРВЕРОМ И УНИЧТОЖАЙТЕ ПАДАЮЩИЕ БАГИ И ОШИБКИ ДАННЫХ!
+          </p>
+        </div>
+
+        <div class="pixel-box arcade">
+          <div class="hud">
+            <div>ОЧКИ: <span id="game-score" class="hud-score">0</span></div>
+            <div>
+              ЖИЗНИ: <span id="game-lives" class="hud-lives">❤️❤️❤️</span>
+            </div>
+          </div>
+
+          <div class="game-screen">
+            <canvas id="game-canvas"></canvas>
+
+            <div id="game-overlay" class="overlay">
+              <div class="overlay__title">
+                ЗАЩИТИТЕ МЕТРИКИ БИЗНЕСА ОТ БАГОВ!
+              </div>
+              <p class="overlay__text">
+                Используйте стрелки <span class="hl-amber">←</span>
+                <span class="hl-amber">→</span> или кнопки управления, чтобы
+                двигаться. Нажимайте <span class="hl-mint">ПРОБЕЛ</span> для
+                стрельбы.
+              </p>
+              <button
+                id="game-start"
+                class="pixel-btn pixel-btn-start btn-lg"
+                type="button"
+              >
+                ИГРАТЬ СТАРТ
+              </button>
+            </div>
+
+            <div id="game-over" class="overlay overlay--over hidden">
+              <div class="overlay__title overlay__title--over">
+                ИГРА ОКОНЧЕНА
+              </div>
+              <div class="overlay__score">
+                ВАШ СЧЕТ: <span id="final-score" class="hl-amber">0</span>
+              </div>
+              <button
+                id="game-restart"
+                class="pixel-btn pixel-btn-start btn-lg"
+                type="button"
+              >
+                ИГРАТЬ СНОВА
+              </button>
+            </div>
+          </div>
+
+          <!-- Кнопки для телефона и планшета -->
+          <div class="touch-controls">
+            <button
+              id="touch-left"
+              class="pixel-btn pixel-btn-secondary btn-touch"
+              type="button"
+            >
+              ← ВЛЕВО
+            </button>
+            <button
+              id="touch-fire"
+              class="pixel-btn pixel-btn-start btn-touch"
+              type="button"
+            >
+              🔥 ОГОНЬ
+            </button>
+            <button
+              id="touch-right"
+              class="pixel-btn pixel-btn-secondary btn-touch"
+              type="button"
+            >
+              ВПРАВО →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ОБРАТНАЯ СВЯЗЬ (отправка в getform.io) ===== -->
+    <section id="feedback" class="section section--feedback">
+      <div class="feedback-wrap">
+        <header class="section-head">
+          <h2 class="section-title section-title--mint">✉️ ОБРАТНАЯ СВЯЗЬ</h2>
+          <p class="section-sub">
+            ОСТАВЬТЕ ОТЗЫВ О САЙТЕ ИЛИ ПРЕДЛОЖЕНИЕ. СООБЩЕНИЕ ПРИДЁТ ЛИЧНО МНЕ
+          </p>
+        </header>
+
+        <div class="pixel-box feedback-box">
+          <form
+            id="feedback-form"
+            class="contact-form"
+            action="https://forminit.com/f/np7hts9u4qc"
+            method="POST"
+          >
+            <div class="field">
+              <label for="fb-name">ВАШЕ ИМЯ (НЕОБЯЗАТЕЛЬНО):</label>
+              <input
+                id="fb-name"
+                name="fi-sender-fullName"
+                type="text"
+                placeholder="Иван Иванов"
+              />
+            </div>
+
+            <div class="field">
+              <label for="fb-contact">EMAIL / TELEGRAM (НЕОБЯЗАТЕЛЬНО):</label>
+              <input
+                id="fb-contact"
+                name="fi-text-contact"
+                type="text"
+                placeholder="@username или email@domain.com"
+              />
+            </div>
+
+            <div class="field">
+              <label for="fb-rating">ОЦЕНКА САЙТА:</label>
+              <select id="fb-rating" name="fi-text-rating">
+                <option value="5">5 — ОТЛИЧНО</option>
+                <option value="4">4 — ХОРОШО</option>
+                <option value="3">3 — НОРМАЛЬНО</option>
+                <option value="2">2 — СЛАБО</option>
+                <option value="1">1 — ПЛОХО</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="fb-message">ВАШ ОТЗЫВ:</label>
+              <textarea
+                id="fb-message"
+                name="fi-text-message"
+                rows="4"
+                required
+                placeholder="Что понравилось, что можно улучшить?"
+              ></textarea>
+            </div>
+
+            <!-- Защита от ботов: поле скрыто, человек его не заполняет -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="fb-gotcha">Не заполнять</label>
+              <input
+                id="fb-gotcha"
+                name="_gotcha"
+                type="text"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="form-actions">
+              <button
+                id="feedback-submit"
+                class="pixel-btn pixel-btn-start btn-sm"
+                type="submit"
+              >
+                ОТПРАВИТЬ ОТЗЫВ
+              </button>
+            </div>
+
+            <p
+              id="feedback-status"
+              class="feedback-status"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== МОДАЛКА: КЕЙС ===== -->
+    <div
+      id="achievement-modal"
+      class="modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ach-modal-title"
+    >
+      <div class="pixel-box modal__box modal__box--center">
+        <button
+          id="ach-close"
+          class="modal__close"
+          type="button"
+          aria-label="Закрыть"
+        >
+          [X]
+        </button>
+
+        <div class="modal__badge">
+          <span class="modal__badge-icon" aria-hidden="true">🏅</span>
+          <span id="ach-modal-badge" class="modal__badge-text">КЕЙС #01</span>
+        </div>
+
+        <h3 id="ach-modal-title" class="modal__title">Заголовок кейса</h3>
+        <p id="ach-modal-desc" class="modal__text">Подробное описание кейса.</p>
+
+        <div class="stack-box">
+          <div class="stack-box__label">ИНСТРУМЕНТЫ И МЕТОДЫ:</div>
+          <div id="ach-modal-stack" class="stack-list"></div>
+        </div>
+
+        <div class="modal__footer">
+          <button
+            id="ach-ok"
+            class="pixel-btn pixel-btn-start btn-sm"
+            type="button"
+          >
+            ОТЛИЧНО
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== МОДАЛКА: КОНТАКТЫ ===== -->
+    <div
+      id="contact-modal"
+      class="modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="contact-title"
+    >
+      <div class="pixel-box modal__box">
+        <button
+          id="contact-close"
+          class="modal__close"
+          type="button"
+          aria-label="Закрыть"
+        >
+          [X]
+        </button>
+
+        <div class="modal__head">
+          <span aria-hidden="true">✉️</span>
+          <h3 id="contact-title">СВЯЗАТЬСЯ С ИВАНОМ</h3>
+        </div>
+
+        <form id="contact-form" class="contact-form">
+          <div class="field">
+            <label for="f-name">ВАШЕ ИМЯ:</label>
+            <input id="f-name" type="text" required placeholder="Иван Иванов" />
+          </div>
+
+          <div class="field">
+            <label for="f-contact">EMAIL / TELEGRAM:</label>
+            <input
+              id="f-contact"
+              type="text"
+              required
+              placeholder="@username или email@domain.com"
+            />
+          </div>
+
+          <div class="field">
+            <label for="f-task">ЗАДАЧА / ПРОЕКТ:</label>
+            <textarea
+              id="f-task"
+              rows="3"
+              required
+              placeholder="Опишите вашу задачу по анализу данных..."
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button
+              id="contact-cancel"
+              class="pixel-btn pixel-btn-secondary btn-cancel"
+              type="button"
+            >
+              ОТМЕНА
+            </button>
+            <button class="pixel-btn pixel-btn-start btn-sm" type="submit">
+              ОТПРАВИТЬ
+            </button>
+          </div>
+        </form>
+
+        <div id="modal-success" class="modal-success hidden">
+          <div class="modal-success__title">
+            ✓ СООБЩЕНИЕ УСПЕШНО ОТПРАВЛЕНО!
+          </div>
+          <p class="modal-success__text">
+            Спасибо за обращение! Иван свяжется с вами в ближайшее время.
+          </p>
+          <button
+            id="success-close"
+            class="pixel-btn pixel-btn-start btn-sm"
+            type="button"
+          >
+            ЗАКРЫТЬ
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Декоративный инопланетянин (появляется сам, кликабелен) ===== -->
+    <div id="alien" class="alien" aria-hidden="true">
+      <div class="alien-bob">
+        <svg
+          viewBox="0 0 100 100"
+          width="110"
+          height="110"
+          shape-rendering="crispEdges"
+        >
+          <line
+            x1="38"
+            y1="20"
+            x2="32"
+            y2="4"
+            stroke="#fde047"
+            stroke-width="4"
+          />
+          <line
+            x1="62"
+            y1="20"
+            x2="68"
+            y2="4"
+            stroke="#fde047"
+            stroke-width="4"
+          />
+          <circle
+            cx="31"
+            cy="4"
+            r="6"
+            fill="#f472b6"
+            stroke="#0b0820"
+            stroke-width="3"
+          />
+          <circle
+            cx="69"
+            cy="4"
+            r="6"
+            fill="#f472b6"
+            stroke="#0b0820"
+            stroke-width="3"
+          />
+          <ellipse
+            cx="50"
+            cy="56"
+            rx="40"
+            ry="34"
+            fill="#84cc16"
+            stroke="#0b0820"
+            stroke-width="4"
+          />
+          <ellipse cx="34" cy="50" rx="12" ry="16" fill="#0b0820" />
+          <ellipse cx="66" cy="50" rx="12" ry="16" fill="#0b0820" />
+          <circle cx="38" cy="44" r="4" fill="#fff" />
+          <circle cx="70" cy="44" r="4" fill="#fff" />
+          <path
+            d="M36 76 Q50 90 64 76 Z"
+            fill="#0b0820"
+            stroke="#0b0820"
+            stroke-width="3"
+            stroke-linejoin="round"
+          />
+          <rect x="44" y="77" width="5" height="5" fill="#fff" />
+          <rect x="51" y="77" width="5" height="5" fill="#fff" />
+        </svg>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
